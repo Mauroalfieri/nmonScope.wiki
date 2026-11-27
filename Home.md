@@ -1,3 +1,5 @@
+<img src="images/nmonscope-128.png" width="96" height="96" alt="nmonScope icon" align="right">
+
 # nmonScope
 
 nmonScope is a desktop application for **exploring, charting and analysing [nmon](https://nmon.sourceforge.io/)

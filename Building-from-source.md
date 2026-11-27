@@ -45,7 +45,7 @@ scripts/bundle_macos.sh
 ```
 
 Builds for Apple Silicon and Intel, joins them into a universal binary and creates `dist/nmonScope.app` (with the
-`lang` folder in `Contents/Resources`) and `dist/nmonScope-macos-universal.dmg`. The app gets an ad-hoc signature,
+`lang` folder and the `nmonScope.icns` icon in `Contents/Resources`) and `dist/nmonScope-macos-universal.dmg`. The app gets an ad-hoc signature,
 enough to run it locally.
 
 ## Automatic builds and releases
@@ -55,8 +55,8 @@ enough to run it locally.
 | Job | Runner | Output |
 | --- | --- | --- |
 | macos | `macos-latest` | `nmonScope-macos-universal.dmg`, `nmonScope-macos-universal.zip` |
-| windows | `windows-latest` | `nmonScope-windows-x86_64.zip` (`nmonScope.exe` + `lang`) |
-| linux | `ubuntu-22.04` | `nmonScope-linux-x86_64.tar.gz` (`nmonScope` + `lang`) |
+| windows | `windows-latest` | `nmonScope-windows-x86_64.zip` (`nmonScope.exe` with embedded icon, `nmonScope.ico`, `lang`) |
+| linux | `ubuntu-22.04` | `nmonScope-linux-x86_64.tar.gz` (`nmonScope`, `lang`, `nmonScope.png`, `nmonScope.desktop`) |
 
 The files are available as workflow artifacts. To publish a release:
 
@@ -68,7 +68,23 @@ The files are available as workflow artifacts. To publish a release:
    git push origin v0.2.0
    ```
 
-The `release` job attaches the files to a GitHub Release named *nmonScope v0.2.0*.
+The `release` job attaches the files to a GitHub Release named *nmonScope v0.2.0*, together with the application
+icon (`nmonScope-icon.svg` and `nmonScope-icon-512.png`).
+
+## Application icon
+
+The icon sources are in `assets/icon/`: `nmonscope.svg` (master), `nmonscope-small.svg` (thicker strokes for 16–48 px),
+the exported `png/nmonscope-{16…1024}.png`, `nmonscope.icns` (macOS) and `nmonscope.ico` (Windows).
+
+| Where | How |
+| --- | --- |
+| Window, taskbar and Dock while running | `src/icon.rs` embeds the 256 px PNG and passes it to the window |
+| Header logo | `src/icon.rs` embeds the 128 px PNG as a texture |
+| macOS app | `scripts/bundle_macos.sh` copies `nmonscope.icns` and sets `CFBundleIconFile` |
+| Windows `.exe` | `build.rs` compiles `nmonscope.ico` into the executable (`winresource`, Windows builds only) |
+| Linux | the archive contains `nmonScope.png` and `assets/linux/nmonScope.desktop` |
+
+After changing the drawing, export the PNG, `.ico` and `.icns` files again and rebuild.
 
 ## Source layout
 
@@ -80,5 +96,9 @@ The `release` job attaches the files to a GitHub Release named *nmonScope v0.2.0
 | `src/app.rs` | user interface: period strip, Trends, Processes, Predictive analysis |
 | `src/i18n.rs` | interface translations (reads `lang/*.lng`) |
 | `src/theme.rs` | colours, fonts and widget style |
+| `src/icon.rs` | application icon (window icon and header logo) |
+| `build.rs` | embeds the icon in the Windows executable |
+| `assets/icon/` | icon sources and exported sizes |
+| `assets/linux/nmonScope.desktop` | Linux desktop entry |
 | `lang/` | language files |
 | `scripts/bundle_macos.sh` | macOS app bundling |

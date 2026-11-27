@@ -8,6 +8,16 @@ Ready-made builds are attached to every [release](https://github.com/Mauroalfier
 | Windows 10/11, 64-bit | `nmonScope-windows-x86_64.zip` | Unzip to a folder of your choice and double-click `nmonScope.exe`. Keep the `lang` folder next to the `.exe`. |
 | Linux x86_64 | `nmonScope-linux-x86_64.tar.gz` | `tar xzf nmonScope-linux-x86_64.tar.gz && ./nmonScope` |
 
+On Linux the archive also contains `nmonScope.png` and `nmonScope.desktop`. To add nmonScope to the applications
+menu with its icon:
+
+```bash
+mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/icons/hicolor/256x256/apps
+cp nmonScope ~/.local/bin/ && cp -R lang ~/.local/bin/
+cp nmonScope.png ~/.local/share/icons/hicolor/256x256/apps/
+cp nmonScope.desktop ~/.local/share/applications/
+```
+
 nmonScope runs on your workstation, not on the servers: copy the `.nmon` files from the servers to your machine (or
 open them from a shared folder).
 

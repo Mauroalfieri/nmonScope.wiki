@@ -1,3 +1,5 @@
+<img src="images/nmonscope-64.png" width="48" height="48" alt="nmonScope icon">
+
 **nmonScope**
 
 - [Home](Home)
